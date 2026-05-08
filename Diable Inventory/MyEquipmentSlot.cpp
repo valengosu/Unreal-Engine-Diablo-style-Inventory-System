@@ -1,0 +1,1 @@
+#include "MyEquipmentSlot.h"
