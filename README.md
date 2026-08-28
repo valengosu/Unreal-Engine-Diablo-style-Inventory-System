@@ -4,23 +4,41 @@
 
 # Diablo 2-style Multiplayer Inventory System
 
-A multiplayer inventory system built with Unreal Engine C++.
+A server-authoritative multiplayer inventory and equipment system built in Unreal Engine C++, with a focus on state ownership, efficient replication, and clean separation between gameplay state and presentation.
 
-Inspired by Diablo 2-style grid inventory design, featuring replicated inventory state, drag-and-drop interaction, equipment slots, and runtime avatar preview rendering.
+The project addresses several practical engineering problems common to multiplayer inventory systems:
+
+- Maintaining server authority over inventory state without coupling gameplay logic to the UI.
+- Synchronizing item-level changes efficiently instead of replicating the entire inventory state.
+- Managing multi-cell item placement and transitions between inventory and equipment states.
+- Keeping item definitions data-driven and independent from runtime presentation.
+- Isolating runtime character-preview resources between multiplayer clients.
+
+## Key Design Decisions
+
+**Server-authoritative state**  
+Inventory operations such as pickup, drop, movement, and equipment changes are processed by the server, keeping gameplay-critical state under server authority.
+
+**Incremental replication**  
+Inventory state uses `FFastArraySerializer` to replicate item-level changes as deltas, with replication callbacks driving corresponding presentation updates on clients.
+
+**Gameplay / presentation separation**  
+Replicated inventory state is owned by gameplay-side components and data structures, while UMG is responsible for interaction and visualization rather than acting as the source of truth.
+
+**Data-driven item definitions**  
+Items are defined through `UPrimaryDataAsset`, separating reusable item configuration from inventory logic and presentation.
+
+**Per-client character preview**  
+The avatar preview uses runtime RenderTarget and Material Instance resources, preventing presentation resources from being unintentionally shared between multiplayer instances.
 
 ## Features
 
-- Grid-based backpack system with multi-cell item occupancy
-- Equipment slots with item type validation
+- Diablo-style multi-cell grid inventory
 - Drag-and-drop item movement
+- Equipment slots and equipment visualization
+- Multiplayer pickup and drop
 - Server-authoritative inventory operations
-- Multiplayer replication using `FFastArraySerializer`
+- FastArray delta replication
 - Owner-only inventory synchronization
-- Data-driven item definitions using `UPrimaryDataAsset`
-- Runtime avatar preview using `SceneCaptureComponent2D`
-- Dynamic RenderTarget and Material Instance creation for multiplayer support
-
-## Networking
-
-Inventory operations are fully server-authoritative.
-Client actions such as pickup, drop, and drag are sent through Server RPCs, while inventory state is synchronized using FastArray replication callbacks.
+- Data-driven item definitions
+- Runtime character preview
