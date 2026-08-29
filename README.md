@@ -6,7 +6,7 @@
 
 A server-authoritative multiplayer inventory and equipment system built in Unreal Engine C++, with a focus on state ownership, efficient replication, and clean separation between gameplay state and presentation.
 
-**The project addresses several practical engineering problems common to multiplayer inventory systems**:
+## The project addresses several practical engineering problems common to multiplayer inventory systems:
 
 - Maintaining server authority over inventory state without coupling gameplay logic to the UI.
 - Synchronizing item-level changes efficiently instead of replicating the entire inventory state.
